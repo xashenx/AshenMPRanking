@@ -171,13 +171,13 @@ local function clampIconToScreen(x, y, w, h)
 end
 
 local function saveIconPosition(x, y)
-    local dataFile = getFileWriter(ICON_POSITION_FILE, true, false)
+    local dataFile = AMPR_Storage.writer(ICON_POSITION_FILE)
     dataFile:write(tostring(x) .. "," .. tostring(y))
     dataFile:close()
 end
 
 local function loadIconPosition()
-    local dataFile = getFileReader(ICON_POSITION_FILE, false)
+    local dataFile = AMPR_Storage.reader(ICON_POSITION_FILE)
     if dataFile == nil then
         return nil
     end
@@ -221,7 +221,7 @@ local function refreshSelfSurvived()
         if receiveData == nil or receiveData then
         -- if receive then
             -- writing to file
-            local dataFile = getFileWriter("/AshenMPRanking/self_survive.txt", true, false)
+            local dataFile = AMPR_Storage.writer("/AshenMPRanking/self_survive.txt")
             dataFile:write(timeSurvived)
             dataFile:close()
         end
@@ -249,7 +249,7 @@ local function refreshSelfKills()
             else
                 text = tostring(zombieKills)
             end
-            local dataFile = getFileWriter("/AshenMPRanking/self_zkills.txt", true, false)
+            local dataFile = AMPR_Storage.writer("/AshenMPRanking/self_zkills.txt")
             dataFile:write(text)
             dataFile:close()
         end
@@ -625,7 +625,7 @@ local function writeLadder(ladder, label, ladder_name)
         end
     end
 
-    local dataFile = getFileWriter("/AshenMPRanking/" .. sanitizeServerName(AshenMPRanking.sandboxSettings.server_name) .. "/" .. ladder_name .. ".txt", true, false)
+    local dataFile = AMPR_Storage.writer("/AshenMPRanking/" .. sanitizeServerName(AshenMPRanking.sandboxSettings.server_name) .. "/" .. ladder_name .. ".txt")
     dataFile:write(text)
     dataFile:close()
 end

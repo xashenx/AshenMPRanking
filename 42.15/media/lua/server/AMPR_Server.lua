@@ -189,7 +189,7 @@ end
 -- Parse player data and save it to a .csv file inside Lua/ServerPlayersData/ folder
 local function SaveToFile(data, filename, lastUpdateInactive)
     -- write current run csv file
-    local dataFile = getFileWriter("/AshenMPRanking/" .. getServerName() .. "/" .. filename, true, false)
+    local dataFile = AMPR_Storage.writer("/AshenMPRanking/" .. getServerName() .. "/" .. filename)
 
     text = ""
     local counter = 0
@@ -376,7 +376,7 @@ local function checkInactive(mode, target_username)
     if inactiveAccounts.daysSurvived == nil then
         local file = "/AshenMPRanking/" .. getServerName() .. "/inactive.csv"
         print('AMPR DEBUG: loading inactive from file')
-        dataFile = getFileReader(file, false)
+        dataFile = AMPR_Storage.reader(file)
 
         -- local lastUpdateInactive = {}
 
@@ -655,7 +655,7 @@ local function loadFromFile(stats)
     print('AMPR: loading player from ladders.csv file')
     -- reading current run ladder
     local file = "/AshenMPRanking/" .. getServerName() .. "/ladder.csv"
-    local dataFile = getFileReader(file, false)
+    local dataFile = AMPR_Storage.reader(file)
 
 
     if dataFile == nil then
